@@ -2718,20 +2718,22 @@
           "机器学习"
         ]
       },
-      "when": "2027-07（待官宣）",
-      "where": "南美洲（待官宣）",
+      "when": "2027-07-31 ~ 08-06",
+      "where": "巴西·里约热内卢",
       "ddl": {
-        "abstract": "2027-01-23T23:59:59-12:00",
+        "abstract": "2027-01-14T23:59:59-12:00",
         "full": "2027-01-22T23:59:59-12:00"
       },
-      "tz": "CCFDDL 记录（AoE）",
-      "confidence": "tracked",
-      "req": "8 页正文（参考文献不计）；双盲；先交摘要；官方 CFP 尚未发布",
+      "tz": "AoE（UTC−12）",
+      "confidence": "official",
+      "req": "正文 8 页；参考文献、影响声明与附录不限页；双盲；先交摘要；所有作者须有 OpenReview 账号",
       "links": {
-        "官网": "https://icml.cc/"
+        "官网": "https://icml.cc/Conferences/2027",
+        "CFP": "https://icml.cc/Conferences/2027/CallForPapers",
+        "官方日期": "https://icml.cc/Conferences/2027/Dates"
       },
-      "verifiedAt": "2026-11-18",
-      "source": "CCFDDL 同步",
+      "verifiedAt": "2026-12-07",
+      "source": "ICML 2027 官方 CFP",
       "note": "方法向强（学习型规划/ML 理论），应用叙事需突出算法贡献。"
     },
     {
@@ -2757,18 +2759,18 @@
       "when": "2027-09-26 ~ 10-01",
       "where": "意大利·佛罗伦萨",
       "ddl": {
-        "full": "2027-03-01T23:59:59-08:00"
+        "full": "2027-03-01T23:59:59-12:00"
       },
-      "tz": "美国太平洋时间 PST（UTC−8）",
-      "confidence": "official",
+      "tz": "CCFDDL 暂定时刻（AoE，官方未确认时区）",
+      "confidence": "tracked",
       "req": "IEEE 双栏格式；正文 6 页（可付费加页，以官网作者指南为准）；单盲；可选多媒体附件",
       "links": {
         "官网": "https://2027.ieee-iros.org/",
-        "IEEE RAS": "https://www.ieee-ras.org/"
+        "IEEE RAS": "https://www.ieee-ras.org/event/2027-ieee-rsj-international-conference-on-intelligent-robots-and-systems-iros-70525/"
       },
-      "verifiedAt": "2026-11-17",
-      "source": "IEEE RAS 官方活动页 + mldeadlines（历年一致为 3 月 1 日太平洋时间）",
-      "note": "主题：Human-Centric Robots for Sustainable Life。规模大（5000+ 人），AI/导航论文量大。"
+      "verifiedAt": "2026-12-07",
+      "source": "IEEE RAS 仅确认 2027-03-01；具体时刻和时区暂用 CCFDDL，未获官方确认",
+      "note": "IEEE RAS 仅公布投稿截止日期为 3 月 1 日，页面倒计时为追踪值，具体时刻和时区以官方投稿通知为准。主题：Human-Centric Robots for Sustainable Life。规模大（5000+ 人），AI/导航论文量大。"
     },
     {
       "id": "iccv-2027",

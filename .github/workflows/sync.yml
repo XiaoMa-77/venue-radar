@@ -25,6 +25,9 @@ jobs:
       - name: Run sync
         run: python server/sync.py
 
+      - name: Validate deadline data
+        run: python -m unittest discover -s tests -p test_data.py
+
       - name: Commit if changed
         run: |
           git config user.name  "venue-radar-bot"

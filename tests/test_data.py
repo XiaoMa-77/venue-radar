@@ -106,6 +106,19 @@ class TestVenueSchema(unittest.TestCase):
                     checked += 1
         self.assertGreater(checked, 20, "应至少有 20 个有效 DDL 时间")
 
+    def test_abstract_deadline_does_not_follow_full_deadline(self):
+        for v in VENUES:
+            ddl = v.get("ddl") or {}
+            abstract, full = ddl.get("abstract"), ddl.get("full")
+            if not (abstract and full):
+                continue
+            with self.subTest(id=v["id"]):
+                self.assertLessEqual(
+                    datetime.fromisoformat(abstract),
+                    datetime.fromisoformat(full),
+                    f"Abstract deadline {abstract} is after full-paper deadline {full}",
+                )
+
     def test_conferences_have_reasonable_ddl(self):
         for v in VENUES:
             if v["type"] != "conference":
