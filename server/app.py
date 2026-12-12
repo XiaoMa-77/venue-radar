@@ -8,7 +8,7 @@ venue-radar 轻量后端（可选）
 
     cd server
     pip install -r requirements.txt
-    python app.py                     # 默认 0.0.0.0:8787
+    python app.py                     # 默认 127.0.0.1:8787
 
 接口：
     GET  /                     -> index.html（静态托管整个站点）
@@ -22,7 +22,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from flask import Flask, jsonify, send_from_directory, request
+from flask import Flask, jsonify, send_from_directory
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA_FILE = ROOT / "data" / "venues.json"
@@ -63,7 +63,7 @@ def api_sync():
         ok = r.returncode == 0
         data = json.loads(DATA_FILE.read_text(encoding="utf-8"))
         last = (data.get("meta", {}).get("syncLog") or [{}])[-1]
-        changes = last.get("changes") or []
+        changes = (last.get("changes") or []) if ok else []
         return jsonify({
             "ok": ok,
             "data": data,
@@ -72,6 +72,8 @@ def api_sync():
                        else ("同步脚本异常：%s" % (r.stderr or r.stdout)[-300:]),
             "log": (r.stdout or "")[-2000:],
         }), (200 if ok else 500)
+    except subprocess.TimeoutExpired:
+        return jsonify({"ok": False, "message": "同步超时，请稍后重试", "changes": []}), 504
     finally:
         _sync_lock.release()
 

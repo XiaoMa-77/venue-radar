@@ -18,6 +18,18 @@ from unittest import mock
 from _helpers import sync
 
 
+class TestPublish(unittest.TestCase):
+    def test_failed_replace_preserves_original_and_cleans_temp(self):
+        with tempfile.TemporaryDirectory() as directory:
+            target = Path(directory) / "venues.json"
+            target.write_text("{}", encoding="utf-8")
+            with mock.patch.object(Path, "replace", side_effect=OSError("busy")):
+                with self.assertRaises(OSError):
+                    sync.write_data(target, {"venues": []})
+            self.assertEqual(target.read_text(), "{}")
+            self.assertEqual(list(Path(directory).iterdir()), [target])
+
+
 class TestLoadEnv(unittest.TestCase):
     """load_env(): 解析 KEY=VALUE，忽略注释/空行，去引号。"""
 
@@ -181,6 +193,11 @@ class TestParseCcfddlYaml(unittest.TestCase):
 
 class TestSaneDate(unittest.TestCase):
     """sane_date(): 拦截明显错误/越界的 LLM 输出。"""
+
+    def test_rejects_non_string_and_ambiguous_deadlines(self):
+        for bad in (123, ["date"], {}, "2027-05-01", "2027-05-01T10:00:00"):
+            with self.subTest(bad=bad):
+                self.assertFalse(sync.sane_date(bad))
 
     def test_valid_range(self):
         self.assertTrue(sync.sane_date("2027-05-01T23:59:59-12:00"))

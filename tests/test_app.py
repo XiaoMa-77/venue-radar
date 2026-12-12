@@ -119,6 +119,20 @@ class TestApiSync(unittest.TestCase):
         self.assertIn("同步脚本异常", body["message"])
         self.assertIn("boom", body["message"])
 
+    def test_timeout_returns_json_and_releases_lock(self):
+        error = self.app.subprocess.TimeoutExpired("sync.py", 600)
+        with mock.patch.object(self.app.subprocess, "run", side_effect=error):
+            response = self.client.post("/api/sync")
+        self.assertEqual(response.status_code, 504)
+        self.assertFalse(response.get_json()["ok"])
+        self.assertFalse(self.app._sync_lock.locked())
+
+    def test_failure_does_not_repeat_previous_changes(self):
+        with mock.patch.object(self.app.subprocess, "run",
+                               return_value=self._completed(code=1, stderr="failed")):
+            response = self.client.post("/api/sync")
+        self.assertEqual(response.get_json()["changes"], [])
+
     def test_sync_lock_busy_returns_429(self):
         # 模拟已有同步任务占用锁
         self.app._sync_lock.acquire(blocking=False)

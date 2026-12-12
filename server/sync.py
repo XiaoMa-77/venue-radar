@@ -25,6 +25,8 @@ venue-radar 同步引擎
 import json
 import re
 import sys
+import tempfile
+import shutil
 import datetime
 import urllib.request
 import urllib.error
@@ -269,11 +271,11 @@ def llm_extract(page_text):
     return obj if isinstance(obj, dict) else None
 
 def sane_date(iso):
-    if not iso:
+    if not isinstance(iso, str) or not iso:
         return False
     try:
         d = datetime.datetime.fromisoformat(iso)
-        return datetime.date(2026, 1, 1) <= d.date() <= datetime.date(2029, 12, 31)
+        return d.tzinfo is not None and datetime.date(2026, 1, 1) <= d.date() <= datetime.date(2029, 12, 31)
     except ValueError:
         return False
 
@@ -318,6 +320,20 @@ def sync_from_llm(venues, log):
             log.append({"id": v["id"], "src": "llm", "result": "same"})
 
 # ---------------------------------------------------------------- 主流程
+def write_data(path, data):
+    """在同一目录完成序列化后替换，读者始终看到完整的 JSON。"""
+    content = json.dumps(data, ensure_ascii=False, indent=2) + "\n"
+    with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as handle:
+        temporary = Path(handle.name)
+    try:
+        temporary.write_text(content, encoding="utf-8")
+        if path.exists():
+            shutil.copymode(path, temporary)
+        temporary.replace(path)
+    finally:
+        temporary.unlink(missing_ok=True)
+
+
 def main():
     dry = "--dry-run" in sys.argv
     data = json.loads(DATA_FILE.read_text(encoding="utf-8"))
@@ -344,7 +360,7 @@ def main():
             print("   *", json.dumps(c, ensure_ascii=False))
 
     if not dry:
-        DATA_FILE.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        write_data(DATA_FILE, data)
         print("[sync] 已写回 %s" % DATA_FILE)
     else:
         print("[sync] dry-run，未落盘")
