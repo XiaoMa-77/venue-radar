@@ -1,5 +1,5 @@
 /* ============================================================
-   投稿雷达 Venue Radar · 纸感手帐 × 现代简约
+   投稿雷达 Venue Radar · 会议与期刊时间表
    ============================================================ */
 
 :root {
@@ -8,19 +8,19 @@
   --grid-strong: rgba(96, 140, 190, 0.16);
   --ink: #1f3a5f;
   --ink-2: #4c6786;
-  --ink-3: #86a0bb;
+  --ink-3: #586f8a;
   --card: #ffffff;
   --line: #e3ecf5;
   --accent: #2e6fb7;
   --accent-soft: #e8f1fb;
   --hl: #ffe98a;               /* 荧光笔 */
-  --urgent: #e05252;
+  --urgent: #b6383a;
   --urgent-soft: #fdeded;
-  --ok: #2e9e6b;
+  --ok: #197450;
   --ok-soft: #e9f7f0;
   --shadow: 0 1px 2px rgba(31, 58, 95, 0.05), 0 10px 28px -14px rgba(31, 58, 95, 0.18);
   --shadow-lift: 0 2px 4px rgba(31, 58, 95, 0.07), 0 18px 40px -16px rgba(31, 58, 95, 0.28);
-  --radius: 14px;
+  --radius: 10px;
   --tape: rgba(176, 202, 231, 0.45);
   --font: "PingFang SC", "HarmonyOS Sans SC", "MiSans", "Microsoft YaHei UI", "Segoe UI", system-ui, -apple-system, sans-serif;
   --mono: "SF Mono", "Cascadia Code", Consolas, "JetBrains Mono", monospace;
@@ -34,13 +34,7 @@ body {
   font-family: var(--font);
   color: var(--ink);
   background-color: var(--paper);
-  /* 蓝格纸底纹 */
-  background-image:
-    linear-gradient(var(--grid-strong) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid-strong) 1px, transparent 1px),
-    linear-gradient(var(--grid) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-  background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+  font-variant-numeric: tabular-nums;
   min-height: 100vh;
   -webkit-font-smoothing: antialiased;
   line-height: 1.6;
@@ -51,9 +45,9 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
 /* ---------- 顶栏 ---------- */
 .topbar {
-  max-width: 1080px;
+  max-width: 1180px;
   margin: 0 auto;
-  padding: 44px 24px 18px;
+  padding: 30px 24px 16px;
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
@@ -61,40 +55,9 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
   flex-wrap: wrap;
 }
 
-.brand { position: relative; display: inline-block; padding: 10px 26px 12px 18px; }
-.brand .tape {
-  position: absolute;
-  top: -10px; left: 14px;
-  width: 96px; height: 22px;
-  background: var(--tape);
-  transform: rotate(-3deg);
-  border-radius: 2px;
-  box-shadow: 0 1px 2px rgba(31,58,95,.12);
-  backdrop-filter: blur(1px);
-}
-.brand h1 {
-  font-size: clamp(30px, 5vw, 44px);
-  font-weight: 800;
-  letter-spacing: 0.04em;
-  line-height: 1.15;
-}
-.brand h1 em {
-  font-style: normal;
-  position: relative;
-  z-index: 1;
-}
-.brand h1 em::after {
-  content: "";
-  position: absolute;
-  left: -3%; right: -3%;
-  bottom: 6%;
-  height: 38%;
-  background: var(--hl);
-  z-index: -1;
-  transform: rotate(-1.2deg) skewX(-8deg);
-  border-radius: 3px;
-  opacity: .85;
-}
+.brand { min-width: 0; }
+.brand h1 { font-size: 34px; font-weight: 700; line-height: 1.24; }
+.brand h1 em { color: var(--accent); font-style: normal; }
 .brand .sub {
   margin-top: 6px;
   font-size: 12.5px;
@@ -134,7 +97,7 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
 /* ---------- 统计 ---------- */
 .stats {
-  max-width: 1080px;
+  max-width: 1180px;
   margin: 10px auto 0;
   padding: 0 24px;
   display: grid;
@@ -161,7 +124,7 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
 /* ---------- 筛选 ---------- */
 .filters {
-  max-width: 1080px;
+  max-width: 1180px;
   margin: 18px auto 0;
   padding: 0 24px;
   display: flex;
@@ -242,7 +205,7 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
 /* ---------- 看板 ---------- */
 .board {
-  max-width: 1080px;
+  max-width: 1180px;
   margin: 6px auto 30px;
   padding: 0 24px;
   display: grid;
@@ -271,23 +234,11 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
   flex-direction: column;
   gap: 10px;
   animation: rise .55s cubic-bezier(.2,.7,.3,1) both;
-  animation-delay: calc(var(--i, 0) * 45ms);
+  animation-delay: min(180ms, calc(var(--i, 0) * 25ms));
   transition: transform .22s ease, box-shadow .22s ease;
   overflow: hidden;
 }
-.card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lift); }
-.card::before {  /* 胶带 */
-  content: "";
-  position: absolute;
-  top: -7px; left: 50%;
-  width: 84px; height: 18px;
-  margin-left: -30px;
-  background: var(--tape);
-  transform: rotate(-2deg);
-  border-radius: 2px;
-  opacity: .8;
-  pointer-events: none;
-}
+.card:hover { border-color: #a9bfd9; }
 .card.is-soon { border-left: 4px solid var(--urgent); }
 .st-soon::before {
   content: "";
@@ -322,14 +273,11 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 }
 .card-title h3 .yr { color: var(--ink-3); font-weight: 600; }
 .card-title .full {
-  font-size: 12px;
+  font-size: 13px;
   color: var(--ink-3);
-  margin-top: 2px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  margin-top: 3px;
+  overflow-wrap: anywhere;
 }
-
 /* 徽章 */
 .badges { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 6px; }
 .badge {
@@ -502,7 +450,7 @@ details.req .req-text { margin-top: 7px; padding: 9px 12px; background: #f7fafd;
 
 /* ---------- 毕业要求卡 ---------- */
 .req-card {
-  max-width: 1080px;
+  max-width: 1180px;
   margin: 0 auto 26px;
   padding: 0 24px;
   display: flex;
@@ -548,7 +496,7 @@ details.req .req-text { margin-top: 7px; padding: 9px 12px; background: #f7fafd;
 
 /* ---------- 页脚 ---------- */
 .footer {
-  max-width: 1080px;
+  max-width: 1180px;
   margin: 0 auto;
   padding: 10px 24px 46px;
   text-align: center;
@@ -584,12 +532,18 @@ details.req .req-text { margin-top: 7px; padding: 9px 12px; background: #f7fafd;
 .toast.err { background: var(--urgent); }
 
 /* ---------- 响应式 ---------- */
+@media (min-width: 1100px) {
+  .filters { flex-direction: row; justify-content: space-between; align-items: center; }
+}
 @media (max-width: 980px) {
   .board { grid-template-columns: 1fr; }
 }
 @media (max-width: 720px) {
-  .topbar { padding: 34px 16px 12px; align-items: flex-start; flex-direction: column; }
-  .actions { align-items: flex-start; }
+  .topbar { padding: 18px 16px 8px; gap: 12px; }
+  .brand h1 { font-size: 27px; }
+  .brand .sub span { display: none; }
+  .btn-sync { padding: 8px 14px; font-size: 14px; }
+  .actions { align-items: flex-end; }
   .stats { grid-template-columns: repeat(2, 1fr); padding: 0 16px; gap: 10px; }
   .filters { padding: 8px 16px; }
   .cat-chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; -ms-overflow-style: none; padding-bottom: 2px; }
@@ -598,8 +552,14 @@ details.req .req-text { margin-top: 7px; padding: 9px 12px; background: #f7fafd;
   .search-wrap { max-width: none; }
   .board { padding: 0 16px; gap: 14px; }
   .card { padding: 17px 16px 13px; }
-  .card-title h3 { font-size: 17.5px; }
-  .card-head { flex-direction: column; gap: 6px; }
+  .card-title h3 { font-size: 19px; white-space: normal; }
+  .card-head { gap: 8px; flex-wrap: wrap; }
+  .card-title { flex: 1 1 170px; }
+  .cat-chips { max-width: 100%; }
+  .filter-tools { gap: 8px; }
+  .stat { padding: 11px; gap: 6px; }
+  .stat b { font-size: 21px; }
+  .stat span { font-size: 12px; }
   .status { align-self: flex-start; }
   .req-card { padding: 0 16px; }
   .req-card details { padding: 13px 16px; }

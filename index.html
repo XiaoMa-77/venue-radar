@@ -17,9 +17,8 @@
 
 <header class="topbar">
   <div class="brand">
-    <div class="tape" aria-hidden="true"></div>
     <h1>投稿<em>雷达</em></h1>
-    <p class="sub">VENUE RADAR · <span>人工智能 / 机器人 / 智能规划 / 机器学习</span></p>
+    <p class="sub">VENUE RADAR <span>· 人工智能 / 机器人 / 智能规划 / 机器学习</span></p>
   </div>
   <div class="actions">
     <button id="btn-sync" class="btn-sync" type="button">
@@ -39,7 +38,7 @@
       <span>显示已截止</span>
     </label>
     <div class="search-wrap">
-      <input type="search" id="search" placeholder="搜索会议 / 期刊 / 方向…" autocomplete="off">
+      <input type="search" id="search" aria-label="搜索投稿场所" placeholder="搜索会议 / 期刊 / 方向…" autocomplete="off">
     </div>
   </div>
 </nav>
@@ -55,7 +54,7 @@
     <summary><span class="hl">数据口径说明</span> · 置信度与更新机制</summary>
     <div class="req-body">
       <ul class="plain-list">
-        <li><b class="conf conf-official">✓ 官方</b> —— 官网 CFP / 官方活动页已公布，可直接采信；</li>
+        <li><b class="conf conf-official">✓ 官方</b> —— 来自官网或官网页面自动抽取，投稿前请核对原始通知；</li>
         <li><b class="conf conf-tracked">≈ 追踪</b> —— 官方未公布，来自主流 DDL 追踪库，可靠性高；</li>
         <li><b class="conf conf-estimated">~ 预估</b> —— 按往年规律推算，<span class="mark">投稿前务必以官网为准</span>。</li>
         <li>CCF 分级按<b>第七版目录（2026-03）</b>标注：IJCAI 降 B、ICLR 升 A、IROS 为 C、ICRA 为 B；学院认定适用版本请与学院确认。</li>
