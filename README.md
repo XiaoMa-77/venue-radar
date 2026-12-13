@@ -1,5 +1,13 @@
 # 投稿雷达 · Venue Radar
 
+[![CI](https://github.com/XiaoMa-77/venue-radar/actions/workflows/ci.yml/badge.svg)](https://github.com/XiaoMa-77/venue-radar/actions/workflows/ci.yml)
+[![Deploy Pages](https://github.com/XiaoMa-77/venue-radar/actions/workflows/pages.yml/badge.svg)](https://xiaoma-77.github.io/venue-radar/)
+[![Daily Sync](https://github.com/XiaoMa-77/venue-radar/actions/workflows/sync.yml/badge.svg)](https://github.com/XiaoMa-77/venue-radar/actions/workflows/sync.yml)
+[![Release](https://img.shields.io/github/v/release/XiaoMa-77/venue-radar)](https://github.com/XiaoMa-77/venue-radar/releases)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+
+[中文](README.md) · [English](README_EN.md) · [Live Site](https://xiaoma-77.github.io/venue-radar/) · [Changelog](CHANGELOG.md)
+
 在同一页查 AI、机器人、智能规划与机器学习方向的会议和期刊。按方向或等级筛选，对照原时区和北京时间，分别查看摘要与全文截止日。
 
 [在线查看](https://xiaoma-77.github.io/venue-radar/) · [手机界面](docs/board-mobile.png) · [本地预览](#本地预览) · [同步机制](#同步机制说明)

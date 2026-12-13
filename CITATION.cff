@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+title: "Venue Radar: Academic Conference and Journal Deadline Dashboard"
+message: "If you use Venue Radar in your lab or research workflow, please cite it using the metadata below."
+type: software
+authors:
+  - alias: XiaoMa-77
+    family-names: Xiaoma
+repository-code: "https://github.com/XiaoMa-77/venue-radar"
+url: "https://xiaoma-77.github.io/venue-radar/"
+license: MIT
+version: "1.1.0"
+date-released: "2026-12-13"
+keywords:
+  - conference-deadlines
+  - ccf
+  - academic-dashboard
+  - research-tools
